@@ -848,7 +848,7 @@ function botTurn(){
  if(Math.random()<(simMode==='dynamic'?.018:.012)&&alliances.length){const x=alliances[Math.floor(Math.random()*alliances.length)];if(x)removeAlliance(x)}
  updateGlobalStats();if(selectedCode)renderDetail();updateControlCard();mapDirty=true
 }
-function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(!KNOWLEDGE_MODE&&!paused&&loaded){for(let i=0;i<speed;i++)botTurn()}},1100)}
+function startTimer(){clearInterval(timer);timer=setInterval(()=>{if(!paused&&loaded){for(let i=0;i<speed;i++)botTurn()}},1100)}
 async function resetSimulation(nextScenario=scenarioId){
  paused=true;loaded=false;$('loading').style.display='grid';$('progressBar').style.width='0%';$('loadingText').textContent='Rebuilding the world map for the new simulation…';await loadWorld();rebelSerial=0;lastAnnualPayout=-1;
  scenarioId=SCENARIOS[nextScenario]?nextScenario:'sandbox';if($('scenarioSelect'))$('scenarioSelect').value=scenarioId;applyScenarioTerritory(scenarioId);populatePlayerCountrySelect();
