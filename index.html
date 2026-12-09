@@ -196,6 +196,87 @@ h1{color:#294b43}.subtitle{color:#7a8179}
 .warturn-recommendation .button{font-size:11px;padding:9px 12px}
 .recommendation-close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#7a8178;font-size:23px;cursor:pointer}
 @media(max-width:620px){.warturn-recommendation{right:12px;bottom:12px}}
+
+
+/* FIELD JOURNAL POLISH — richer scenery, map details and tactile feedback */
+.top{background:radial-gradient(circle at 94% 12%,rgba(177,139,85,.13),transparent 22%),linear-gradient(110deg,#fffdf8 0%,#faf7ef 100%);border-color:#d2c4ad;box-shadow:0 7px 22px #4c43300d,inset 0 2px 0 #b18b55}
+.logo{box-shadow:inset 0 1px 0 #ffffffa8,0 3px 9px #4c433014}
+.stat,.panel{box-shadow:0 5px 18px #5149380a,inset 0 2px 0 #b18b5525}
+.stat{background:linear-gradient(145deg,#fffefa,#f8f4eb)}
+.staticon{box-shadow:inset 0 1px 0 #fff9,0 2px 5px #5649360c}
+.stat strong{font-family:Georgia,"Times New Roman",serif;font-size:21px}
+.panelhead{background:linear-gradient(90deg,#fffdf8,#fbf8f1)}
+.panelhead h2,.panelhead h3{letter-spacing:.01em}
+.top-actions .button,.button{position:relative;overflow:hidden}
+.button{box-shadow:0 2px 0 #342c1d0c;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.button:hover:not(:disabled){box-shadow:0 5px 12px #3d342018;transform:translateY(-2px)}
+.button.gold{background:linear-gradient(110deg,#f5e6c9,#e8cb97 48%,#f5e8cf);border-color:#c9aa77}
+.button.gold:after{content:"";position:absolute;inset:-30% auto -30% -45%;width:32%;transform:skewX(-22deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .45s ease}
+.button.gold:hover:after{left:125%}
+.button:focus-visible,.answer:focus-visible,.node:focus-visible{outline:3px solid #b58b50;outline-offset:3px}
+.hud .stat{border-color:#d6c9b5}
+.hud .stat:nth-child(1) .staticon{background:linear-gradient(145deg,#f5e4dc,#ecdad0)}
+.hud .stat:nth-child(2) .staticon{background:linear-gradient(145deg,#e8eadc,#dce4cf)}
+.hud .stat:nth-child(3) .staticon{background:linear-gradient(145deg,#f3e9d5,#eadcc0)}
+.hud .stat:nth-child(4) .staticon{background:linear-gradient(145deg,#f1e4d8,#e8d4c4)}
+.art{isolation:isolate;border-radius:7px;box-shadow:inset 0 0 0 1px #fff5,inset 0 -28px 42px #172c2930}
+.art:before{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:radial-gradient(circle at 13% 20%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 27% 35%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 42% 14%,#fff8 0 1px,transparent 2px),radial-gradient(circle at 64% 27%,#fff9 0 1px,transparent 2px),radial-gradient(circle at 86% 16%,#fff8 0 1px,transparent 2px),radial-gradient(ellipse at 50% 38%,#fff4,transparent 52%),linear-gradient(180deg,#f7f2df20,transparent 64%);animation:sceneSparkle 9s ease-in-out infinite alternate}
+.art:after{z-index:5;background:linear-gradient(90deg,#fff1 1px,transparent 1px),linear-gradient(180deg,#fff1 1px,transparent 1px),linear-gradient(180deg,transparent 58%,#142c2820);background-size:34px 34px,34px 34px,100% 100%;opacity:.35}
+.sun{z-index:2;animation:sunGlow 5s ease-in-out infinite;transform-origin:center}
+.cloud{z-index:2;animation:cloudFloat 30s ease-in-out infinite alternate}
+.mountain{z-index:1;filter:drop-shadow(0 -3px 2px #ffffff14)}
+.mountain.two{z-index:1}
+.ground{z-index:2;box-shadow:0 -5px 14px #314b3520}
+.ground:before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,#f2e7b577 24%,#f2e7b733 66%,transparent)}
+.prop{z-index:3;transform-origin:center bottom;animation:propIdle 4.2s ease-in-out infinite;filter:drop-shadow(0 7px 4px #1c302c45)}
+.prop.p2{animation-delay:-1.4s}.prop.p3{animation-delay:-2.7s}
+.artlabel{z-index:6;padding:5px 8px;background:#203d35a8;border:1px solid #f4ead12e;border-radius:3px;backdrop-filter:blur(3px)}
+@keyframes sceneSparkle{from{opacity:.48}to{opacity:.9}}
+@keyframes sunGlow{0%,100%{filter:drop-shadow(0 0 8px #fff5)}50%{filter:drop-shadow(0 0 20px #ffe7adbb)}}
+@keyframes cloudFloat{from{transform:translateX(-5px)}to{transform:translateX(13px)}}
+@keyframes propIdle{0%,100%{translate:0 0}50%{translate:0 -5px}}
+.scenehead{border-bottom:1px solid #e8e0d3;background:linear-gradient(90deg,#fffdf8,#f8f4eb)}
+.scenehead h2{text-shadow:0 1px 0 #fff}
+.badge{box-shadow:inset 0 1px 0 #fff8}
+.badge.boss{box-shadow:inset 0 1px 0 #fff8,0 0 0 2px #a45e5810}
+.question{position:relative;background:linear-gradient(180deg,#fffefa 0%,#fcf8f0 100%)}
+.question:before{content:"";position:absolute;left:20px;right:20px;top:0;height:2px;background:linear-gradient(90deg,transparent,#b58b50 18%,#d8c5a1 50%,#b58b50 82%,transparent)}
+.qkicker{display:flex;align-items:center;gap:8px}
+.qkicker:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#b58b50;box-shadow:0 0 0 3px #b58b501c}
+.answer{position:relative;overflow:hidden;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease,background .16s ease}
+.answer:hover:not(:disabled){box-shadow:0 5px 13px #4b403015;transform:translateY(-2px)}
+.answer .letter{transition:background .16s ease,transform .16s ease}
+.answer:hover:not(:disabled) .letter{background:#e6d7bc;transform:scale(1.06)}
+.answer.correct,.answer.wrong{box-shadow:inset 3px 0 0 currentColor}
+.msg{box-shadow:inset 0 1px 0 #fff8}
+.map{background:linear-gradient(180deg,#fffdf8,#fbf8f1)}
+.regions{gap:7px}
+.region{position:relative;overflow:hidden;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.region:hover{transform:translateY(-1px);border-color:#bda47a}
+.region.active{box-shadow:inset 0 -2px 0 #b18b55,0 2px 5px #967b5010}
+.nodes{gap:6px;padding:3px 2px 7px}
+.node{font-family:Georgia,"Times New Roman",serif;font-size:12px;box-shadow:inset 0 1px 0 #fff8;transition:transform .16s ease,box-shadow .16s ease,background .16s ease}
+.node:hover:not(.locked){transform:translateY(-2px) scale(1.04);box-shadow:0 5px 10px #4b40301a}
+.node.current{box-shadow:0 0 0 2px #b4874b33,0 4px 12px #8d693833;animation:currentNodePulse 2.4s ease-in-out infinite}
+.node.boss:not(.locked){background:#f2e6df;border-color:#c99c88;color:#854d43}
+.node.boss.current{background:#b4874b;color:white}
+@keyframes currentNodePulse{0%,100%{box-shadow:0 0 0 2px #b4874b22,0 4px 12px #8d693822}50%{box-shadow:0 0 0 5px #b4874b18,0 4px 16px #8d693833}}
+.mapfoot{padding-top:7px;border-top:1px solid #e9e2d7}
+.quest-card,.relic,.item,.wander-item{transition:transform .17s ease,box-shadow .17s ease,border-color .17s ease}
+.quest-card:hover,.relic:hover,.item:hover,.wander-item:hover{transform:translateY(-2px);box-shadow:0 6px 14px #4b403012;border-color:#c6b18c}
+.title-card{box-shadow:0 22px 60px #3d382b1c,0 2px 0 #fff8 inset}
+.title-art{background-image:radial-gradient(circle at 50% 50%,#d9c49a18,transparent 48%),repeating-linear-gradient(135deg,#ffffff08 0 1px,transparent 1px 18px)}
+.title-art:before{animation:journalGlow 9s ease-in-out infinite alternate}
+.compass-mark{box-shadow:0 0 45px #e4c99512,inset 0 0 28px #e4c9950b}
+.compass-centre{animation:compassGlimmer 4.8s ease-in-out infinite}
+.art-route i{animation:routeBeacon 2.6s ease-in-out infinite}
+.route-two i{animation-delay:.7s}.route-three i{animation-delay:1.4s}
+@keyframes journalGlow{from{opacity:.55;transform:scale(1)}to{opacity:.95;transform:scale(1.035)}}
+@keyframes compassGlimmer{0%,100%{text-shadow:0 2px 12px #0003;opacity:.85}50%{text-shadow:0 0 22px #e8d1a4b3;opacity:1}}
+@keyframes routeBeacon{0%,100%{box-shadow:0 0 0 4px #d7b47a24}50%{box-shadow:0 0 0 7px #d7b47a1a,0 0 12px #e5c38c99}}
+@media(max-width:760px){.wrap{padding:13px}.top{padding:12px 13px}.title-art{border-top:1px solid #c5b18e}.question:before{left:14px;right:14px}.nodes{gap:5px}}
+@media(max-width:520px){.hud{gap:6px}.stat{padding:9px 8px;gap:7px}.staticon{width:34px;height:34px;font-size:19px}.stat strong{font-size:17px}.stat small{font-size:8px;letter-spacing:.08em}.regions{grid-template-columns:repeat(5,minmax(0,1fr))}.region{font-size:8px;overflow-wrap:anywhere}.node{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.art:before,.sun,.cloud,.prop,.node.current,.compass-centre,.art-route i,.title-art:before{animation:none!important}.button,.answer,.node,.region,.quest-card,.relic,.item,.wander-item{transition:none!important}}
 </style></head><body><section id="titleScreen" class="title-screen">
 <div class="title-card"><div class="title-copy">
 <div class="title-kicker"><span class="kicker-line"></span> A study of the Seerah</div>
@@ -213,7 +294,7 @@ h1{color:#294b43}.subtitle{color:#7a8179}
 <section class="hud"><div class="stat"><div class="staticon">❤️</div><div><strong id="hearts">❤️❤️❤️</strong><small id="heartLabel">HEARTS 3/5</small><small id="goldTimer" class="golden-timer"></small></div></div><div class="stat"><div class="staticon">✨</div><div><strong id="xp">0</strong><small>EXPERIENCE</small></div></div><div class="stat"><div class="staticon">🪙</div><div><strong id="coins">0</strong><small>COINS</small></div></div><div class="stat"><div class="staticon">🔥</div><div><strong id="streak">0</strong><small>ANSWER STREAK</small></div></div></section>
 <section class="panel" id="goldenTrialsUnlockPanel" style="display:block"><div class="panelhead"><div><h2>✨ Golden Trials</h2><div class="muted">Take on a 25-stage boss gauntlet with special quests and flat shop prices. Available from the start — your main adventure progress is saved.</div></div><button class="button gold" id="enterGoldenTrials">✨ Enter Golden Trials</button></div></section>
 <section class="panel" id="secondIsleUnlockPanel" style="display:none"><div class="panelhead"><div><h2>🌌 The Second Isle</h2><div class="muted">A separate 50-level adventure across five new regions. Regular bosses have 5 hearts; the final Corrupted Entity Of Doom has 20 hearts and 4 black glitch hearts.</div></div><button class="button gold" id="enterSecondIsle">🌌 Enter Second Isle</button></div></section>
-<div class="challenge-grid"><section class="panel" id="hydraChallengePanel"><div class="panelhead"><div><h2>🌊 Underwater Challenge!</h2><div class="muted"><b style="color:#8de9ff">TIME LIMIT: 10 MINUTES.</b> The countdown starts the moment you enter. Transparent water will rise across your screen as time runs out. If it reaches the top, you lose. Clear all 15 levels and defeat King, Hydra before time expires.</div></div><button class="button gold" id="startHydraKingdom">🌊 Underwater Challenge!</button></div></section><section class="panel" id="warturnChallengePanel"><div class="panelhead"><div><h2>🌍 Knowledge Wars</h2><div class="muted">Play the original WARTURN world simulator. Choose Observer, Control or Power Mode, then answer a Seerah question before every turn. Each answer advances the AI world and refreshes its map.</div></div><button class="button gold" id="enterWarturnMode">🌍 Play Knowledge Wars</button></div></section>
+<div class="challenge-grid"><section class="panel" id="hydraChallengePanel"><div class="panelhead"><div><h2>🌊 Underwater Challenge!</h2><div class="muted"><b style="color:#8de9ff">TIME LIMIT: 10 MINUTES.</b> The countdown starts the moment you enter. Transparent water will rise across your screen as time runs out. If it reaches the top, you lose. Clear all 15 levels and defeat King, Hydra before time expires.</div></div><button class="button gold" id="startHydraKingdom">🌊 Underwater Challenge!</button></div></section><section class="panel" id="warturnChallengePanel"><div class="panelhead"><div><h2>🌍 Knowledge Wars</h2><div class="muted">Play the original WARTURN world simulator. Choose Observer, Control or Power Mode. The simulation runs for 20 seconds, then pauses for a Seerah question before the next phase begins.</div></div><button class="button gold" id="enterWarturnMode">🌍 Play Knowledge Wars</button></div></section>
 </div><section class="panel quest-board">
 <div class="panelhead quest-head"><div><h2 id="questBoardTitle">📜 Quest Bar</h2><div class="muted" id="questBoardDesc">Random challenges with rewards. Complete one, then claim it to get a new quest.</div></div><div class="quest-bank"><span class="shard-count" id="shardCount">🔷 Maximus Shards: 0</span><span class="shard-count" id="zeroidCount">🟣 Zeroid Coins: 0</span><button class="button ghost" id="useShard" disabled>Use 1 Shard</button><button class="tip-button" data-tip="currency">ⓘ Currency tips</button></div></div>
 <div class="quest-grid" id="questCards"></div>
@@ -840,8 +921,8 @@ function renderQuestion(){
  $('continue').style.display='none';
  let q=state.q,pair=q.custom?null:NAMES[q.idx];
  $('question').textContent=q.custom?q.prompt:(q.askMeaning?'What does '+pair[0]+' mean?':'Which Name means “'+pair[1]+'”?');
- $('note').textContent=q.bonus?'🎁 BONUS QUESTION! Answer correctly to earn a special reward. A wrong answer forfeits the bonus.':q.gameQuestion?'Seerah question '+(q.idx+1)+' of 50. Choose 1 of 4 answers.':'Custom question. Choose 1 of 4 answers.';
- $('qkicker').textContent=q.bonus?'🎁 Bonus question · Special reward':isBossLevel()?'Boss battle · Game knowledge strike':'Seerah question · '+(q.idx+1)+' of 50';
+ $('note').textContent=q.bonus?'🎁 BONUS QUESTION! Answer correctly to earn a special reward. A wrong answer forfeits the bonus.':q.gameQuestion?'Seerah question '+(q.idx+1)+' of 56. Choose 1 of 4 answers.':'Custom question. Choose 1 of 4 answers.';
+ $('qkicker').textContent=q.bonus?'🎁 Bonus question · Special reward':isBossLevel()?'Boss battle · Game knowledge strike':'Seerah question · '+(q.idx+1)+' of 56';
  $('answers').innerHTML=q.options.map((op,i)=>'<button class="answer" data-answer="'+encodeURIComponent(op)+'"><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+escapeHTML(op)+'</span></button>').join('');
  $('answers').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>answer(decodeURIComponent(b.dataset.answer),b)));
  renderBoss();
