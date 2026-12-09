@@ -548,23 +548,37 @@ function drawProvinceTilesWorld(ctx){
  if(!tileRasterCanvas)return;
  const step=PROVINCE_TILE_STEP;
  ctx.save();ctx.translate(tileRasterMinGridX*step,(tileRasterTopGridY+1)*step);ctx.scale(step,-step);ctx.drawImage(tileRasterCanvas,0,0);ctx.restore();
- if(!provinceBordersOn||zoom<3.1)return;
+ // Show captured-province edges from a modest zoom level so territorial gains
+ // can be spotted without needing to zoom all the way into the map.
+ if(!provinceBordersOn||zoom<1.2)return;
  const s=baseScale*zoom,w=stage.clientWidth,h=stage.clientHeight;
  const minLon=(-w/2-panX)/s-step,maxLon=(w/2-panX)/s+step;
  const minLat=(-h/2+panY)/s-step,maxLat=(h/2+panY)/s+step;
  const gx0=Math.floor(minLon/step),gx1=Math.floor(maxLon/step),gy0=Math.floor(minLat/step),gy1=Math.floor(maxLat/step);
  const bx0=Math.floor(gx0/TILE_BUCKET_SIZE),bx1=Math.floor(gx1/TILE_BUCKET_SIZE),by0=Math.floor(gy0/TILE_BUCKET_SIZE),by1=Math.floor(gy1/TILE_BUCKET_SIZE);
- ctx.beginPath();
+ const showAllProvinceEdges=zoom>=3.1;
+ const provinceEdges=new Path2D(),occupiedEdges=new Path2D();
  for(let bx=bx0;bx<=bx1;bx++)for(let by=by0;by<=by1;by++){
   const bucket=provinceTileBuckets.get(bx+'|'+by);if(!bucket)continue;
-  for(const tile of bucket){if(tile.lon<minLon||tile.lon>maxLon||tile.lat<minLat||tile.lat>maxLat)continue;const p=tile.province;
+  for(const tile of bucket){
+   if(tile.lon<minLon||tile.lon>maxLon||tile.lat<minLat||tile.lat>maxLat)continue;
+   const p=tile.province;
    const eastIndex=tile.rx+1<tileRasterWidth?provinceTileGrid[tile.ry*tileRasterWidth+tile.rx+1]:0,east=eastIndex?provinceTiles[eastIndex-1]:null;
-   if(east&&east.province!==p){const x=tile.lon+step/2;ctx.moveTo(x,tile.lat-step/2);ctx.lineTo(x,tile.lat+step/2)}
+   if(east&&east.province!==p){
+    const x=tile.lon+step/2;
+    if(showAllProvinceEdges)provinceEdges.moveTo(x,tile.lat-step/2),provinceEdges.lineTo(x,tile.lat+step/2);
+    if(p.occupied||east.province.occupied)occupiedEdges.moveTo(x,tile.lat-step/2),occupiedEdges.lineTo(x,tile.lat+step/2);
+   }
    const northIndex=tile.ry>0?provinceTileGrid[(tile.ry-1)*tileRasterWidth+tile.rx]:0,north=northIndex?provinceTiles[northIndex-1]:null;
-   if(north&&north.province!==p){const y=tile.lat+step/2;ctx.moveTo(tile.lon-step/2,y);ctx.lineTo(tile.lon+step/2,y)}
+   if(north&&north.province!==p){
+    const y=tile.lat+step/2;
+    if(showAllProvinceEdges)provinceEdges.moveTo(tile.lon-step/2,y),provinceEdges.lineTo(tile.lon+step/2,y);
+    if(p.occupied||north.province.occupied)occupiedEdges.moveTo(tile.lon-step/2,y),occupiedEdges.lineTo(tile.lon+step/2,y);
+   }
   }
  }
- ctx.strokeStyle='rgba(4,13,18,.88)';ctx.lineWidth=Math.max(.018,.68/s);ctx.stroke();
+ if(showAllProvinceEdges){ctx.strokeStyle='rgba(4,13,18,.82)';ctx.lineWidth=Math.max(.018,.62/s);ctx.stroke(provinceEdges)}
+ ctx.strokeStyle='#f0ca7b';ctx.lineWidth=Math.max(.026,1.15/s);ctx.stroke(occupiedEdges);
 }
 function provinceTileAt(lon,lat){if(!provinceTileGrid)return null;const gx=Math.floor(lon/PROVINCE_TILE_STEP),gy=Math.floor(lat/PROVINCE_TILE_STEP),rx=gx-tileRasterMinGridX,ry=tileRasterTopGridY-gy;if(rx<0||ry<0||rx>=tileRasterWidth||ry>=tileRasterHeight)return null;const index=provinceTileGrid[ry*tileRasterWidth+rx];return index?provinceTiles[index-1]||null:null}
 function drawCapitals(ctx,w,h){for(const cp of capitalPoints){const [x,y]=geoToScreen(cp.coords[0],cp.coords[1]);if(x<-3||x>w+3||y<-3||y>h+3)continue;const r=zoom>3?2.8:zoom>1.6?2.2:1.65;const owner=countryByCode.get(cp.code);ctx.fillStyle=owner?.capitalCaptured?'#ff8b75':'#ffe08e';ctx.fillRect(Math.round(x-r),Math.round(y-r),Math.ceil(r*2),Math.ceil(r*2));ctx.strokeStyle='#101820';ctx.lineWidth=1;ctx.strokeRect(Math.round(x-r)-.5,Math.round(y-r)-.5,Math.ceil(r*2)+1,Math.ceil(r*2)+1);if(zoom>2.5){ctx.font='bold 9px monospace';ctx.fillStyle=owner?.capitalCaptured?'#ffb3a5':'#fff3c8';ctx.textAlign='left';ctx.strokeStyle='#07131a';ctx.lineWidth=3;ctx.strokeText(cp.name,x+5,y-4);ctx.fillText(cp.name,x+5,y-4)}}}
@@ -760,7 +774,7 @@ function declareWar(a,b,options={}){
  const entry=landBorder&&!naval?landFrontPoint(a,b):null;
  const route=naval?[findSeaPort(a,b.capitalCoords),findSeaPort(b,a.capitalCoords)]:[a.capitalCoords,entry];
  if(naval&&(!route[0]||!route[1]||!coastalProvinces(b).length||!coastalProvinces(a).length))return false;
- const w={a:a.code,b:b.code,age:0,nextShift:4+Math.floor(Math.random()*4),route,navalControl:naval?navalControlPoint(route[0],route[1],a.code+b.code):null,offset:Math.random(),naval,land:!naval,entry,frontPoint:entry,progress:0,captured:[]};
+ const w={a:a.code,b:b.code,age:0,nextShift:2+Math.floor(Math.random()*2),route,navalControl:naval?navalControlPoint(route[0],route[1],a.code+b.code):null,offset:Math.random(),naval,land:!naval,entry,frontPoint:entry,progress:0,captured:[]};
  wars.push(w);a.wars.add(b.code);b.wars.add(a.code);
  if(naval)logEvent('naval',`${a.name} opened a simulated naval campaign against ${b.name}. A fleet marker is moving across the sea route.`);
  else logEvent('war',`${a.name} declared war on ${b.name}. A land front opened along their shared border.`);
@@ -776,13 +790,13 @@ function shiftProvince(w){
  if(w.civil&&Math.random()<.43){const swap=attacker;attacker=defender;defender=swap}
  const candidates=provinces.filter(p=>p.owner===defender.code);
  if(candidates.length===0){if(!w.civil)annexCountry(attacker,defender,w);else endWar(w,`${attacker.name} and ${defender.name} ended their civil conflict.`);return}
- const attackPower=supportedStrength(attacker),defencePower=supportedStrength(defender)*territorialResilience(defender);const ratio=attackPower/Math.max(1,attackPower+defencePower);const captureChance=Math.max(.12,Math.min(.68,.22+ratio*.53));
+ const attackPower=supportedStrength(attacker),defencePower=supportedStrength(defender)*territorialResilience(defender);const ratio=attackPower/Math.max(1,attackPower+defencePower);const captureChance=Math.max(.62,Math.min(.90,.65+ratio*.30));
  if(Math.random()>captureChance){logEvent('war',`${defender.name} held its position against ${attacker.name}. Coalition support: ${Math.round(allianceSupport(defender))} defensive strength.`);return}
  let chosen=null;
  if(!w.naval&&w.entry){
   const ranked=candidates.map(p=>({p,d:Math.hypot((p.center?.[0]??w.entry[0])-w.entry[0],(p.center?.[1]??w.entry[1])-w.entry[1])})).sort((x,y)=>x.d-y.d);
   chosen=ranked.slice(0,Math.min(5,ranked.length))[Math.floor(Math.random()*Math.min(3,ranked.length))]?.p||ranked[0]?.p;
- }else{const coastal=candidates.filter(p=>provinceTouchesSea(p));if(!coastal.length){logEvent('naval',`${attacker.name}'s fleet cannot find an accessible coastal landing province in ${defender.name}; inland provinces cannot be invaded directly.`);w.nextShift=w.age+4+Math.floor(Math.random()*4);return}chosen=coastal[Math.floor(Math.random()*coastal.length)];}
+ }else{const coastal=candidates.filter(p=>provinceTouchesSea(p));if(!coastal.length){logEvent('naval',`${attacker.name}'s fleet cannot find an accessible coastal landing province in ${defender.name}; inland provinces cannot be invaded directly.`);w.nextShift=w.age+2+Math.floor(Math.random()*2);return}chosen=coastal[Math.floor(Math.random()*coastal.length)];}
  if(!chosen)return;
  chosen.owner=attacker.code;chosen.occupied=true;chosen.occupiedBy=attacker.code;chosen.occupiedFrom=defender.code;paintProvinceRaster(chosen);navalAccessCache.clear();seaPortCache.clear();defender.control--;attacker.control++;shifts++;w.progress++;w.captured.push(chosen.id);$('statShifts').textContent=shifts;
  if(chosen.isCapital){const original=countryByCode.get(chosen.originalCountry);if(original&&attacker.code!==original.code&&!original.capitalCaptured){original.capitalCaptured=true;logEvent('border',`${original.name}'s capital district was occupied by ${attacker.name}. Its government is weakening: income, stability and diplomatic influence will decline.`)}else if(original&&attacker.code===original.code&&original.capitalCaptured){original.capitalCaptured=false;logEvent('border',`${original.name} recovered its capital district. Government stability and national strength can begin recovering.`)}}
@@ -822,7 +836,7 @@ function startCivilWar(parent){
  for(const p of picked){p.owner=code;p.occupied=true;parent.control--;paintProvinceRaster(p);}navalAccessCache.clear();seaPortCache.clear();
  parent.wars.add(code);
  const front=picked[0].center||parent.capitalCoords;
- wars.push({a:code,b:parent.code,age:0,nextShift:5+Math.floor(Math.random()*4),route:[front,parent.capitalCoords],naval:false,land:true,civil:true,entry:front,frontPoint:front,offset:Math.random(),progress:0,captured:[]});
+ wars.push({a:code,b:parent.code,age:0,nextShift:2+Math.floor(Math.random()*2),route:[front,parent.capitalCoords],naval:false,land:true,civil:true,entry:front,frontPoint:front,offset:Math.random(),progress:0,captured:[]});
  logEvent('civil',`A rare civil war erupted in ${parent.name}. The ${rebel.name} seized ${picked.length} administrative provinces and declared a breakaway government.`);
  renderCountryList();$('statCountries').textContent=worldCountries.length.toLocaleString();$('statBots').textContent=worldCountries.length.toLocaleString();if(selectedCode===parent.code)renderDetail();mapDirty=true;updateGlobalStats();return true
 }
@@ -844,7 +858,7 @@ function botTurn(){
  for(const c of worldCountries){if(c.active===false||c.isAnnexed)continue;const weakened=c.capitalCaptured;c.funds+=(1+(hash(c.code+turn)%5))*(weakened?.28:1);c.food+=Math.random()*(weakened?.55:2);c.manpower=Math.min(220,c.manpower+(weakened?.18:.68));c.steel=Math.min(150,c.steel+(weakened?.07:.34));c.oil=Math.min(150,c.oil+(weakened?.06:.28));c.stability=Math.max(8,Math.min(99,c.stability+(Math.random()-.49)*(weakened?2.2:1.2)-(weakened?1.05:0)));if(!weakened&&c.control>0)c.prestige=Math.min(100,c.prestige+(c.ideology==='nationalist'||c.ideology==='monarchist'?.04:.02))}
  maybeInternalUnrest();
  const attempts=simMode==='dynamic'?(4+Math.floor(Math.random()*3)):(3+Math.floor(Math.random()*2));for(let i=0;i<attempts;i++)maybeDiplomacy();maybeFormUnion();
- for(const w of [...wars]){w.age++;const a=countryByCode.get(w.a),b=countryByCode.get(w.b);for(const c of [a,b])if(c){c.funds=Math.max(0,c.funds-(w.naval?.8:.45));c.manpower=Math.max(0,c.manpower-(w.naval?.35:.55));c.steel=Math.max(0,c.steel-(w.naval?.42:.25));c.oil=Math.max(0,c.oil-(w.naval?.72:.16))}if(w.age>=w.nextShift){shiftProvince(w);w.nextShift=w.age+4+Math.floor(Math.random()*4)}else if(w.age>14&&Math.random()<.085)endWar(w)}
+ for(const w of [...wars]){w.age++;const a=countryByCode.get(w.a),b=countryByCode.get(w.b);for(const c of [a,b])if(c){c.funds=Math.max(0,c.funds-(w.naval?.8:.45));c.manpower=Math.max(0,c.manpower-(w.naval?.35:.55));c.steel=Math.max(0,c.steel-(w.naval?.42:.25));c.oil=Math.max(0,c.oil-(w.naval?.72:.16))}if(w.age>=w.nextShift){shiftProvince(w);w.nextShift=w.age+2+Math.floor(Math.random()*2)}else if(w.age>14&&Math.random()<.085)endWar(w)}
  if(Math.random()<(simMode==='dynamic'?.018:.012)&&alliances.length){const x=alliances[Math.floor(Math.random()*alliances.length)];if(x)removeAlliance(x)}
  updateGlobalStats();if(selectedCode)renderDetail();updateControlCard();mapDirty=true
 }
